@@ -1,0 +1,67 @@
+#ifndef STRUCTUAVSGRAPH_H
+#define STRUCTUAVSGRAPH_H
+
+#include "uavsData.h"
+
+
+
+#include <QObject>
+#include <QPointer>
+
+
+
+//класс графической иллюстрации искомого результата ()
+class structUavsGraph : public QObject
+{
+    Q_OBJECT
+    
+public:
+    explicit structUavsGraph(Q3DSurface* surface);
+    ~structUavsGraph();
+
+    //функция фиксации территории в которой находится беспилотник
+    void fixAreaUavs                 (const st_uavsInfoData& uavsInfoData);
+
+    //функция фиксации положения полученной области радиовидимости с бпла в Q3DSurface
+    void representUavsAreaVisibility(const st_uavsInfoData& uavsInfoData);
+
+    //функция очистки всех данных по трехмерной графике
+    void clear3d();
+
+private:
+    //функция очистки осей интерфейса Q3DSurface
+    void clear3dAxis();
+    //функция удаления графика с Q3DSurface
+    void clear3dGraph();
+    //функция изображения полученной трехмерной структуры радиовидимости (это и есть результат) в Q3DSurface
+    void activateUavsModel();
+
+signals:
+    //сигнал начала проведения расчета области радиовидимости
+    void signalFixAreaUavsVisibility();
+
+private:
+    //цвет нижней подсветки искомой трехмерной структуры радиовидимости
+    QColor m_colorUavsSurf1;
+    //цвет верхний подсветки искомой трехмерной структуры радиовидимости
+    QColor m_colorUavsSurf2;
+
+    //умный указатель на использу
+    QPointer<Q3DSurface> m_graph;    
+
+    //В этот массив помещаются данные по найденной трехмерной структуре радиовидимости с беспилотника
+    QSurfaceDataArray*            m_dataUavsArray{nullptr};
+    //каждая компонента этого вектора помещается поочередно в QSurfaceDataArray
+    std::vector<QSurfaceDataRow*> m_newUavsRowVector;
+
+    //указатели в на компоненты QtDataVisualization в которые загружается массив m_dataUavsArray
+    QPointer<QSurfaceDataProxy>   m_uavsProxy  {new QSurfaceDataProxy()};
+    QPointer<QSurface3DSeries>    m_uavsSeries {new QSurface3DSeries(m_uavsProxy)};
+
+    //размер делений в километрах по горизонтальной оси X
+    double m_deltaX;
+    //размер делений в километрах по горизонтальной оси Z
+    double m_deltaY;
+};
+
+#endif // STRUCTUAVSGRAPH_H

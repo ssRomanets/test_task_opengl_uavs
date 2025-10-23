@@ -1,0 +1,13 @@
+INPUT(
+./release\main.o
+./release\mainwindow.o
+./release\structUavsWidget.o
+./release\accomplishment.o
+./release\accomplishmentThread.o
+./release\structUavsGlWidget.o
+./release\moc_mainwindow.o
+./release\moc_structUavsWidget.o
+./release\moc_accomplishment.o
+./release\moc_accomplishmentThread.o
+./release\moc_structUavsGlWidget.o
+);

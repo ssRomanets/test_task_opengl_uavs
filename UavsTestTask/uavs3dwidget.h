@@ -1,0 +1,4 @@
+#ifndef UAVS3DWIDGET_H
+#define UAVS3DWIDGET_H
+
+#endif // UAVS3DWIDGET_H

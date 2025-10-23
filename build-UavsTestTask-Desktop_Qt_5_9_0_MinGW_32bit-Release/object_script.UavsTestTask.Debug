@@ -1,0 +1,13 @@
+INPUT(
+./debug\main.o
+./debug\mainwindow.o
+./debug\structUavsWidget.o
+./debug\accomplishment.o
+./debug\accomplishmentThread.o
+./debug\structUavsGlWidget.o
+./debug\moc_mainwindow.o
+./debug\moc_structUavsWidget.o
+./debug\moc_accomplishment.o
+./debug\moc_accomplishmentThread.o
+./debug\moc_structUavsGlWidget.o
+);
